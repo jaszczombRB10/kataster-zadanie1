@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weryfikator Konturów EWMAPA | ZSK PW</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+<body>
+    <div class="layout">
+        <!-- Pasek boczny -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                        <line x1="9" y1="3" x2="9" y2="18"></line>
+                        <line x1="15" y1="6" x2="15" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Weryfikator EWMAPA</h2>
+                    <span>ZSK • WGiK Politechnika Warszawska</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Źródło danych</h3>
+                <div class="radio-group" id="source-radios">
+                    <label class="radio-option active">
+                        <input type="radio" name="source" value="Kontury_eksport_dz.txt" checked>
+                        <span>Główny plik zadania<br><small><code>Kontury_eksport_dz.txt</code></small></span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="source" value="kontrolny_plik.txt">
+                        <span>Plik kontrolny prowadzącego<br><small><code>kontrolny_plik.txt</code></small></span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="source" value="upload">
+                        <span>Wgraj własny plik (.txt)</span>
+                    </label>
+                </div>
+
+                <label class="dropzone" id="dropzone" style="display: none;">
+                    <input type="file" id="file-input" accept=".txt">
+                    <strong>Kliknij lub upuść plik .txt</strong><br>
+                    <small>Obsługa Mac Latin 2, CP1250 i UTF-8</small>
+                </label>
+            </div>
+
+            <div class="sidebar-section input-group">
+                <h3>Parametry prawne</h3>
+                <label for="min-forest-area">Min. powierzchnia lasu Ls [m²]:</label>
+                <input type="number" id="min-forest-area" value="1000" min="0" step="100">
+                <div class="input-help">
+                    Art. 3 ust. 1 pkt 1 Ustawy o lasach: zwarta powierzchnia co najmniej 0,10 ha (1000 m²).
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Szybki przegląd</h3>
+                <div class="quick-stats" id="quick-stats">
+                    <div class="quick-stat-row"><span>Plik:</span> <code id="qs-file">—</code></div>
+                    <div class="quick-stat-row"><span>Kontury łącznie:</span> <strong id="qs-total">—</strong></div>
+                    <div class="quick-stat-row"><span>Poprawne:</span> <strong id="qs-valid" style="color: var(--ok);">—</strong></div>
+                    <div class="quick-stat-row"><span>Z błędami:</span> <strong id="qs-invalid" style="color: var(--err);">—</strong></div>
+                    <div class="quick-stat-row"><span>Powierzchnia:</span> <strong id="qs-area">—</strong></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                Zadanie 1: Weryfikacja oznaczeń OFU-OZU-OZK i geometrii wielokątów.<br>
+                Wersja desktop/Python (`Zadanie_1.py` i `app.py`) dostępna w repozytorium GitHub.
+            </div>
+        </aside>
+
+        <!-- Obszar roboczy -->
+        <main class="main">
+            <header class="header">
+                <h1>🗺️ Kataster – System Kontroli Danych Klasyfikacyjnych</h1>
+                <p>Przedmiot: <strong>Zinformatyzowane Systemy Katastralne (ZSK)</strong> | Wydział Geodezji i Kartografii Politechniki Warszawskiej</p>
+            </header>
+
+            <div id="status-banner" class="alert alert-info" style="display: none;"></div>
+
+            <nav class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="tab-summary">📊 Podsumowanie i Statystyki</button>
+                <button class="tab-btn" data-tab="tab-map">🗺️ Interaktywna Mapa Konturów</button>
+                <button class="tab-btn" data-tab="tab-errors">📋 Rejestr Błędów</button>
+                <button class="tab-btn" data-tab="tab-table">📑 Pełna Tabela Danych</button>
+                <button class="tab-btn" data-tab="tab-export">💾 Eksport i Raporty</button>
+            </nav>
+
+            <!-- TAB 1: PODSUMOWANIE -->
+            <section id="tab-summary" class="tab-panel active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Wszystkie Kontury</div>
+                        <div class="kpi-value" id="kpi-total">—</div>
+                        <div class="kpi-sub" id="kpi-area-sub">—</div>
+                    </div>
+                    <div class="kpi-card ok">
+                        <div class="kpi-label">Kontury Poprawne</div>
+                        <div class="kpi-value" id="kpi-valid" style="color: var(--ok);">—</div>
+                        <div class="kpi-sub" id="kpi-valid-pct">—</div>
+                    </div>
+                    <div class="kpi-card err">
+                        <div class="kpi-label">Kontury Błędne</div>
+                        <div class="kpi-value" id="kpi-invalid" style="color: var(--err);">—</div>
+                        <div class="kpi-sub" id="kpi-invalid-pct">—</div>
+                    </div>
+                    <div class="kpi-card err">
+                        <div class="kpi-label">Lasy Ls &lt; próg prawny</div>
+                        <div class="kpi-value" id="kpi-forest">—</div>
+                        <div class="kpi-sub">Art. 3 Ustawy o lasach</div>
+                    </div>
+                </div>
+
+                <div id="forest-alert" class="alert alert-error" style="display: none;"></div>
+
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3>Struktura Powierzchniowa Użytków (OFU)</h3>
+                        <div id="chart-pie" class="chart-box"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Top 10 Użytków wg Powierzchni [ha]</h3>
+                        <div id="chart-bar" class="chart-box"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Matryca Zasad Modelu OFU-OZU-OZK (EGiB 2021 &amp; Klasyfikacja Gruntów)</h3>
+                    <div class="rule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>OZU (Klasyfikowany)</th>
+                                    <th>Dopuszczalne OFU</th>
+                                    <th>Dopuszczalne klasy OZK</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>R</strong> (Grunty orne)</td><td><code>R, S, Br, Wsr, W, Lzr</code></td><td><code>I, II, IIIa, IIIb, IVa, IVb, V, VI, VIz</code></td></tr>
+                                <tr><td><strong>Ł</strong> (Łąki trwałe)</td><td><code>Ł, S, Br, Wsr, W, Lzr</code></td><td><code>I, II, III, IV, V, VI</code></td></tr>
+                                <tr><td><strong>Ps</strong> (Pastwiska trwałe)</td><td><code>Ps, S, Br, Wsr, W, Lzr</code></td><td><code>I, II, III, IV, V, VI</code></td></tr>
+                                <tr><td><strong>Ls</strong> (Lasy)</td><td><code>Ls</code></td><td><code>I, II, III, IV, V, VI</code> (pow. ≥ 1000 m²)</td></tr>
+                                <tr><td><strong>Lz</strong> (Grunty zadrzewione)</td><td><code>Lz</code></td><td><code>I, II, III, IV, V, VI</code></td></tr>
+                                <tr><td><strong>Bez klasyfikacji</strong></td><td colspan="2"><code>N, B, Ba, Bi, Bp, Bz, K, dr, Tk, Ti, Tp, Wp, Ws, Tr</code> (nie mogą łączyć się z OZU)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INTERAKTYWNA MAPA -->
+            <section id="tab-map" class="tab-panel">
+                <div class="alert alert-info">
+                    💡 <strong>Wskazówka:</strong> Przesuwaj, przybliżaj (zoom) i najeżdżaj kursorem na kontury, aby wyświetlić identyfikator, oznaczenie OFU-OZU-OZK, pole obliczone wzorem Gaussa oraz wykryte błędy.
+                </div>
+                <div class="controls-bar">
+                    <div class="controls-group">
+                        <strong>Kolorowanie:</strong>
+                        <label><input type="radio" name="map-color" value="status" checked> Wg statusu (Zielony / Czerwony)</label>
+                        <label><input type="radio" name="map-color" value="ofu"> Wg rodzaju użytku OFU</label>
+                    </div>
+                    <div class="controls-group">
+                        <label for="map-filter"><strong>Wyświetl:</strong></label>
+                        <select id="map-filter">
+                            <option value="all">Wszystkie kontury</option>
+                            <option value="errors">Tylko kontury z błędami</option>
+                            <option value="valid">Tylko kontury poprawne</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="map-plot" class="map-box"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: REJESTR BŁĘDÓW -->
+            <section id="tab-errors" class="tab-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <h3 style="margin:0;" id="errors-heading">Szczegółowy Rejestr Wykrytych Błędów</h3>
+                    <input type="text" id="error-search" class="search-input" style="margin:0;" placeholder="Szukaj po ID, oznaczeniu lub treści błędu...">
+                </div>
+                <div id="errors-container" class="err-list"></div>
+            </section>
+
+            <!-- TAB 4: PEŁNA TABELA -->
+            <section id="tab-table" class="tab-panel">
+                <div class="controls-bar">
+                    <div class="controls-group">
+                        <strong>Filtruj status:</strong>
+                        <label><input type="checkbox" id="chk-valid" checked> POPRAWNY</label>
+                        <label><input type="checkbox" id="chk-err" checked> BŁĄD</label>
+                    </div>
+                    <div class="controls-group">
+                        <input type="text" id="table-search" placeholder="Filtruj ID, OFU, OZU, OZK...">
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-sort="id">ID Konturu ↕</th>
+                                <th data-sort="line_num">Nr Linii ↕</th>
+                                <th data-sort="opis">Oznaczenie ↕</th>
+                                <th data-sort="OFU">OFU ↕</th>
+                                <th data-sort="OZU">OZU ↕</th>
+                                <th data-sort="OZK">OZK ↕</th>
+                                <th data-sort="area_m2">Pole [m²] ↕</th>
+                                <th data-sort="area_ha">Pole [ha] ↕</th>
+                                <th data-sort="n_pts">Pkt ↕</th>
+                                <th data-sort="status">Status ↕</th>
+                                <th>Wykryte Niezgodności</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 5: EKSPORT I RAPORTY -->
+            <section id="tab-export" class="tab-panel">
+                <div class="btn-grid">
+                    <div class="export-card">
+                        <div>
+                            <h4>📄 Raport Tekstowy (.txt)</h4>
+                            <p>Pełne zestawienie statystyk powierzchniowych oraz ponumerowana lista wszystkich wykrytych błędów (UTF-8).</p>
+                        </div>
+                        <button class="btn-primary" id="btn-dl-txt">📥 Pobierz Raport (.txt)</button>
+                    </div>
+
+                    <div class="export-card">
+                        <div>
+                            <h4>📊 Tabela Danych (.csv)</h4>
+                            <p>Wszystkie kontury wraz z polami Gaussa, atrybutami OFU/OZU/OZK i opisem błędów (separator średnik dla Excela).</p>
+                        </div>
+                        <button class="btn-primary" id="btn-dl-csv">📥 Pobierz Tabelę (.csv)</button>
+                    </div>
+
+                    <div class="export-card">
+                        <div>
+                            <h4>🛠️ Skorygowany Plik EWMAPA (.txt)</h4>
+                            <p>Automatyczna naprawa składni nagłówków (spacje → ukośnik/łącznik) zakodowana w standardzie Windows-1250 dla EWMAPA.</p>
+                        </div>
+                        <button class="btn-primary" id="btn-dl-ewmapa">📥 Pobierz Plik EWMAPA (.txt)</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

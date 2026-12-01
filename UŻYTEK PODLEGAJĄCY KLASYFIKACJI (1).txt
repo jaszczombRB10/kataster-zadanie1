@@ -1,0 +1,39 @@
+UŻYTEK PODLEGAJĄCY KLASYFIKACJI	(OZU)	|	DOPUSZCZALNE RODZAJE UŻYTKÓW (OFU)	|	PRZYPISANE KLASY BONITACYJNE (OZK)
+	R (Grunty orne)			|	   R, S, Br, Wsr, W, Lzr		|	   I, II, IIIa, IIIb, IVa, IVb, V, VI, VIz
+	Ł (Łąki trwałe)			| 	   Ł, S, Br, Wsr, W, Lzr		|	   I, II, III, IV, V, VI
+	Ps (Pastwiska trwałe)		|	   Ps, S, Br, Wsr, W, Lzr		|	   I, II, III, IV, V, VI
+	Ls (Lasy)			|	   Ls					|	   I, II, III, IV, V, VI
+	Lz (Grunty zadrzewione)		|	   Lz					|	   I, II, III, IV, V, VI
+
+OZNACZENIA:
+
+OFU - rodzaj użytku gruntowego
+OZU - rodzaj użytku podlegającego klasyfikacji
+OZK - klasa bonitacyjna
+
+R - grunty orne
+Ł - łąki trwałe
+Ps - pastwiska trwałe
+S - sady
+Br - grunty rolne zabudowane
+Lzr - grunty rolne zadrzewione i zakrzewione
+Wsr - grunty pod stawami
+W - grunty pod rowami
+Ls - lasy
+Lz - grunty zadrzewione i zakrzewione
+
+OFU bez klasyfikacji:
+N (Nieużytki)
+B - tereny mieszkaniowe
+Ba - tereny przemysłowe
+Bi - inne tereny zabudowane
+Bp - zurbanizowane tereny niezabudowane lub w trakcie zabudowy
+Bz - tereny rekreacyjno-wypoczynkowe
+K - użytki kopalne
+dr - drogi
+Tk - tereny kolejowe
+Ti - inne tereny komunikacyjne
+Tp - grunty przeznaczone pod budowę dróg publicznych
+Wp - grunty pod wodami powierzchniowymi płynącymi
+Ws - grunty pod wodami powierzchniowymi stojącymi
+Tr - tereny różne

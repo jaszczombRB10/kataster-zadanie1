@@ -1,0 +1,117 @@
+=====================================================================================
+RAPORT Z KONTROLI POPRAWNOŚCI DANYCH KATASTRALNYCH (EWMAPA)
+Plik wejściowy: kontrolny_plik.txt
+=====================================================================================
+Całkowita liczba wczytanych konturów: 123
+  - Kontury w 100% poprawne:          105 (85.4%)
+  - Kontury zawierające błędy/uwagi:  18 (14.6%)
+Łączna powierzchnia konturów:         746839.95 m² (74.6840 ha)
+-------------------------------------------------------------------------------------
+
+ZESTAWIENIE POWIERZCHNI WEDŁUG RODZAJÓW UŻYTKÓW (OFU):
+OFU      |  Powierzchnia [m²] |  Powierzchnia [ha] | Udział [%]
+--------------------------------------------------------------
+R        |          331434.75 |            33.1435 |     44.38%
+Ps       |           91608.43 |             9.1608 |     12.27%
+Ls       |           83646.33 |             8.3646 |     11.20%
+Ł        |           50204.17 |             5.0204 |      6.72%
+dr       |           26070.00 |             2.6070 |      3.49%
+Wp       |           24484.82 |             2.4485 |      3.28%
+Ti       |           21707.40 |             2.1707 |      2.91%
+E        |           16905.12 |             1.6905 |      2.26%
+Bi       |           15711.15 |             1.5711 |      2.10%
+Br       |           13206.28 |             1.3206 |      1.77%
+Lz       |            9758.24 |             0.9758 |      1.31%
+S        |            8941.99 |             0.8942 |      1.20%
+B        |            8296.88 |             0.8297 |      1.11%
+N        |            8078.83 |             0.8079 |      1.08%
+Bp       |            6812.47 |             0.6812 |      0.91%
+Wsr      |            6706.89 |             0.6707 |      0.90%
+W        |            6576.04 |             0.6576 |      0.88%
+Lzr      |            4629.02 |             0.4629 |      0.62%
+Tp       |            3941.29 |             0.3941 |      0.53%
+Bz       |            2971.29 |             0.2971 |      0.40%
+Tk       |            2790.86 |             0.2791 |      0.37%
+Tr       |            1880.00 |             0.1880 |      0.25%
+Ba       |             477.71 |             0.0478 |      0.06%
+
+=====================================================================================
+SZCZEGÓŁOWY WYKAZ WYKRYTYCH BŁĘDÓW I NIEZGODNOŚCI:
+=====================================================================================
+ 1. Linia   29 | ID: 23-3       | Nagłówek: "23-3/PsIIIb" | Pole: 3447.64 m²
+    OFU: Ps     | OZU: Ps     | OZK: IIIb  
+    [!] Klasa bonitacyjna "IIIb" jest niedozwolona dla OZU "Ps" (dopuszczalne: I, II, III, IV, V, VI)
+-------------------------------------------------------------------------------------
+ 2. Linia   39 | ID: 23-4       | Nagłówek: "23-4/Br" | Pole: 1506.07 m²
+    OFU: Br     | OZU: Br     | OZK: None  
+    [!] Symbol "Br" jest rodzajem użytku (OFU), a nie użytkiem podlegającym klasyfikacji (OZU). Dopuszczalne OZU to: Ls, Lz, Ps, R, Ł
+    [!] Brak wymaganej klasy bonitacyjnej (OZK) dla użytku "Br"
+-------------------------------------------------------------------------------------
+ 3. Linia   48 | ID: 23-5       | Nagłówek: "23-5/LsIVa" | Pole: 1921.21 m²
+    OFU: Ls     | OZU: Ls     | OZK: IVa   
+    [!] Klasa bonitacyjna "IVa" jest niedozwolona dla OZU "Ls" (dopuszczalne: I, II, III, IV, V, VI)
+-------------------------------------------------------------------------------------
+ 4. Linia   73 | ID: 23-6       | Nagłówek: "23-6/B" | Pole: 6027.28 m²
+    OFU: B      | OZU: None   | OZK: None  
+    [!] Zdublowany identyfikator konturu "23-6" (poprzednio wystąpił w linii 58)
+-------------------------------------------------------------------------------------
+ 5. Linia   85 | ID: 23-8       | Nagłówek: "23-8/RIII" | Pole: 1654.63 m²
+    OFU: R      | OZU: R      | OZK: III   
+    [!] Klasa bonitacyjna "III" jest niedozwolona dla OZU "R" (dopuszczalne: I, II, IIIa, IIIb, IVa, IVb, V, VI, VIz)
+-------------------------------------------------------------------------------------
+ 6. Linia  118 | ID: 23-12      | Nagłówek: "23-12/Wsr" | Pole: 6706.89 m²
+    OFU: Wsr    | OZU: Wsr    | OZK: None  
+    [!] Symbol "Wsr" jest rodzajem użytku (OFU), a nie użytkiem podlegającym klasyfikacji (OZU). Dopuszczalne OZU to: Ls, Lz, Ps, R, Ł
+    [!] Brak wymaganej klasy bonitacyjnej (OZK) dla użytku "Wsr"
+-------------------------------------------------------------------------------------
+ 7. Linia  178 | ID: 23-15      | Nagłówek: "23-15/E-RVI" | Pole: 11743.42 m²
+    OFU: E      | OZU: R      | OZK: VI    
+    [!] Nieistniejący rodzaj użytku gruntowego OFU: "E"
+-------------------------------------------------------------------------------------
+ 8. Linia  227 | ID: 23-19      | Nagłówek: "23-19/N-RVI" | Pole: 679.46 m²
+    OFU: N      | OZU: R      | OZK: VI    
+    [!] Użytek OFU "N" jest niedopuszczalny na użytku OZU "R" (dopuszczalne: Br, Lzr, R, S, W, Wsr)
+-------------------------------------------------------------------------------------
+ 9. Linia  260 | ID: 23-24      | Nagłówek: "23-24/W" | Pole: 3845.78 m²
+    OFU: W      | OZU: W      | OZK: None  
+    [!] Symbol "W" jest rodzajem użytku (OFU), a nie użytkiem podlegającym klasyfikacji (OZU). Dopuszczalne OZU to: Ls, Lz, Ps, R, Ł
+    [!] Brak wymaganej klasy bonitacyjnej (OZK) dla użytku "W"
+-------------------------------------------------------------------------------------
+10. Linia  280 | ID: 23-27      | Nagłówek: "23-27/E-PsIV" | Pole: 1602.64 m²
+    OFU: E      | OZU: Ps     | OZK: IV    
+    [!] Nieistniejący rodzaj użytku gruntowego OFU: "E"
+-------------------------------------------------------------------------------------
+11. Linia  318 | ID: 23-30      | Nagłówek: "23-30/E-ŁV" | Pole: 3559.06 m²
+    OFU: E      | OZU: Ł      | OZK: V     
+    [!] Nieistniejący rodzaj użytku gruntowego OFU: "E"
+-------------------------------------------------------------------------------------
+12. Linia  347 | ID: 23-33      | Nagłówek: "23-33/RIV" | Pole: 7226.79 m²
+    OFU: R      | OZU: R      | OZK: IV    
+    [!] Klasa bonitacyjna "IV" jest niedozwolona dla OZU "R" (dopuszczalne: I, II, IIIa, IIIb, IVa, IVb, V, VI, VIz)
+-------------------------------------------------------------------------------------
+13. Linia  377 | ID: 23-35      | Nagłówek: "23-35/S" | Pole: 1591.31 m²
+    OFU: S      | OZU: S      | OZK: None  
+    [!] Symbol "S" jest rodzajem użytku (OFU), a nie użytkiem podlegającym klasyfikacji (OZU). Dopuszczalne OZU to: Ls, Lz, Ps, R, Ł
+    [!] Brak wymaganej klasy bonitacyjnej (OZK) dla użytku "S"
+-------------------------------------------------------------------------------------
+14. Linia  404 | ID: 23-37      | Nagłówek: "23-37/PsIVa" | Pole: 1329.69 m²
+    OFU: Ps     | OZU: Ps     | OZK: IVa   
+    [!] Klasa bonitacyjna "IVa" jest niedozwolona dla OZU "Ps" (dopuszczalne: I, II, III, IV, V, VI)
+-------------------------------------------------------------------------------------
+15. Linia  451 | ID: 23-43      | Nagłówek: "23-43/PsIVa" | Pole: 664.00 m²
+    OFU: Ps     | OZU: Ps     | OZK: IVa   
+    [!] Klasa bonitacyjna "IVa" jest niedozwolona dla OZU "Ps" (dopuszczalne: I, II, III, IV, V, VI)
+-------------------------------------------------------------------------------------
+16. Linia  508 | ID: 23-47      | Nagłówek: "23-47/W" | Pole: 426.56 m²
+    OFU: W      | OZU: W      | OZK: None  
+    [!] Symbol "W" jest rodzajem użytku (OFU), a nie użytkiem podlegającym klasyfikacji (OZU). Dopuszczalne OZU to: Ls, Lz, Ps, R, Ł
+    [!] Brak wymaganej klasy bonitacyjnej (OZK) dla użytku "W"
+-------------------------------------------------------------------------------------
+17. Linia 1116 | ID: 23-149     | Nagłówek: "23-149/RIVc" | Pole: 5206.74 m²
+    OFU: R      | OZU: R      | OZK: IVc   
+    [!] Klasa bonitacyjna "IVc" jest niedozwolona dla OZU "R" (dopuszczalne: I, II, IIIa, IIIb, IVa, IVb, V, VI, VIz)
+-------------------------------------------------------------------------------------
+18. Linia 1405 | ID: 23-166     | Nagłówek: "23-166/Bi-ŁIV" | Pole: 10609.02 m²
+    OFU: Bi     | OZU: Ł      | OZK: IV    
+    [!] Użytek OFU "Bi" jest niedopuszczalny na użytku OZU "Ł" (dopuszczalne: Br, Lzr, S, W, Wsr, Ł)
+-------------------------------------------------------------------------------------
