@@ -5,8 +5,9 @@ Projekt zrealizowany w ramach przedmiotu **Zinformatyzowane Systemy Katastralne 
 
 ## 🌐 Wersja online (GitHub Pages)
 
-> Aplikacja webowa jest przygotowana w katalogu [`docs/`](./docs) (HTML/JS + Plotly.js) i może zostać otwarta bezpośrednio w przeglądarce bez instalacji Pythona.
-<!-- LIVE_LINK_PLACEHOLDER -->
+👉 **Uruchom aplikację w przeglądarce:** [https://jaszczombrb10.github.io/kataster-zsk-zadanie1/](https://jaszczombrb10.github.io/kataster-zsk-zadanie1/)
+
+> Statyczna aplikacja webowa znajduje się w katalogu [`docs/`](./docs) (HTML/JS + Plotly.js) – wczytuje oryginalne pliki testowe z EWMAPA i pozwala wgrać dowolny plik `.txt` bez instalowania Pythona.
 
 ## 📋 Zakres weryfikacji
 
