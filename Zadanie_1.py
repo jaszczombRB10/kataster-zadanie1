@@ -1,33 +1,3 @@
-"""
-================================================================================
-Zadanie 1: Weryfikacja konturów klasyfikacyjnych i użytków gruntowych (EWMAPA)
-Przedmiot: Zinformatyzowane systemy katastralne (ZSK)
-Kierunek:  Geoinformatyka, Wydział Geodezji i Kartografii, Politechnika Warszawska
-================================================================================
-Opis zadania:
-  Aplikacja służy do automatycznej kontroli i weryfikacji poprawności danych
-  katastralnych o konturach klasyfikacyjnych i użytkach gruntowych wyeksportowanych
-  z systemu EWMAPA, zgodnie ze specyfikacją pojęciowego modelu danych EGiB
-  oraz przepisami dotyczącymi gleboznawczej klasyfikacji gruntów i ustawy o lasach.
-
-Główne moduły weryfikacji:
-  1. Weryfikacja syntaktyczna (składniowa) nagłówków i oznaczeń konturów.
-  2. Weryfikacja semantyczna oznaczeń w modelu OFU-OZU-OZK:
-     - Dopuszczalność symboli OFU, OZU i OZK w polskim katastrze.
-     - Dopuszczalność rodzajów użytków (OFU) na użytkach podlegających
-       klasyfikacji (OZU).
-     - Zgodność przypisanych klas bonitacyjnych (OZK) z tabelą gleboznawczą.
-     - Wykrywanie brakujących klas bonitacyjnych dla użytków rolnych.
-  3. Weryfikacja geometryczna:
-     - Obliczanie pola powierzchni wielokąta metodą analityczną Gaussa (shoelace).
-     - Sprawdzanie domknięcia konturu (zgodność pierwszego i ostatniego punktu).
-     - Kontrola minimalnej liczby wierzchołków (N >= 3).
-  4. Weryfikacja prawno-geometryczna:
-     - Zgodność z art. 3 ust. 1 pkt 1 Ustawy o lasach (powierzchnia zwartego
-       drzewostanu leśnego Ls >= 1000 m² / 0,10 ha).
-  5. Kontrola unikalności identyfikatorów konturów w obrębie ewidencyjnym.
-================================================================================
-"""
 
 import os
 import sys
