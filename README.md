@@ -29,7 +29,7 @@ Program realizuje kontrolę zgodną z Rozporządzeniem ws. EGiB (2021), Rozporz�
 ## 📂 Struktura repozytorium
 
 - [`Zadanie_1.py`](./Zadanie_1.py) – skrypt CLI w Pythonie do weryfikacji plików i generowania raportów tekstowych.
-- [`app.py`](./app.py) – aplikacja webowa w **Streamlit** + **Plotly** (lokalny serwer Pythona).
+- [`app.py`](./app.py) – aplikacja webowa w **streamlit** + **Plotly** (lokalny serwer Pythona).
 - [`docs/`](./docs) – statyczna aplikacja webowa na **GitHub Pages** (HTML/CSS/JS + Plotly.js) o identycznej logice walidacji.
 - [`Kontury_eksport_dz.txt`](./Kontury_eksport_dz.txt) – główny plik eksportu z EWMAPA (194 kontury: 144 poprawne, 50 z błędami).
 - [`kontrolny_plik.txt`](./kontrolny_plik.txt) – plik kontrolny (123 kontury: 105 poprawnych, 18 błędów testowych).
