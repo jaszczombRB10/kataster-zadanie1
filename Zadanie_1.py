@@ -34,9 +34,8 @@ import sys
 import re
 from typing import List, Tuple, Dict, Any, Optional
 
-# ==============================================================================
+
 # SŁOWNIKI KATASTRALNE (ZGODNE Z ROZPORZĄDZENIEM O EGiB ORAZ KLASYFIKACJI GRUNTÓW)
-# ==============================================================================
 
 # Użytki podlegające klasyfikacji (OZU)
 OZU_LIST = {"R", "Ł", "Ps", "Ls", "Lz"}
@@ -86,9 +85,9 @@ DOPUSZCZALNE_KLASY_DLA_OZU = {
 }
 
 
-# ==============================================================================
+
 # MODUŁ ODCZYTU I PARSOWANIA FORMATU EWMAPA
-# ==============================================================================
+
 
 def decode_file_bytes(raw_bytes: bytes) -> str:
     """
@@ -178,9 +177,9 @@ def parse_ewmapa_contours(filepath: str) -> List[Dict[str, Any]]:
     return contours
 
 
-# ==============================================================================
+
 # MODUŁ OBLICZEŃ GEOMETRYCZNYCH
-# ==============================================================================
+
 
 def calculate_polygon_area_gauss(points: List[Tuple[float, float]]) -> float:
     """
@@ -206,9 +205,8 @@ def calculate_polygon_area_gauss(points: List[Tuple[float, float]]) -> float:
     return abs(area_double) / 2.0
 
 
-# ==============================================================================
+
 # MODUŁ WALIDACJI SKŁADNIOWEJ I SEMANTYCZNEJ
-# ==============================================================================
 
 def parse_header_syntax(header: str) -> Tuple[str, str, List[str]]:
     """
@@ -364,9 +362,9 @@ def parse_and_validate_designation(opis: str) -> Dict[str, Any]:
     }
 
 
-# ==============================================================================
+
 # GŁÓWNY SILNIK KONTROLI PLIKU
-# ==============================================================================
+
 
 def verify_cadastral_file(filepath: str) -> Dict[str, Any]:
     """
@@ -464,9 +462,9 @@ def verify_cadastral_file(filepath: str) -> Dict[str, Any]:
     }
 
 
-# ==============================================================================
+
 # MODUŁ GENEROWANIA RAPORTÓW (KONSOLA I PLIK)
-# ==============================================================================
+
 
 def print_summary_report(data: Dict[str, Any], output_report_path: Optional[str] = None):
     """
@@ -517,9 +515,8 @@ def print_summary_report(data: Dict[str, Any], output_report_path: Optional[str]
         print(f"\n[OK] Raport tekstowy zapisano do: {output_report_path}")
 
 
-# ==============================================================================
+
 # PUNKT STARTOWY PROGRAMU (CLI)
-# ==============================================================================
 
 def main():
     # Domyślny plik lub plik wskazany przez parametr CLI
