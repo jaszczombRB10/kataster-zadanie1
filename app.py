@@ -22,7 +22,7 @@ from Zadanie_1 import (
     DOPUSZCZALNE_KLASY_DLA_OZU
 )
 
-# Konfiguracja strony Streamlit
+
 st.set_page_config(
     page_title="Weryfikator Konturów EWMAPA | ZSK PW",
     page_icon="🗺️",
@@ -30,7 +30,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Stylizacja CSS dla nowoczesnego wyglądu
+
 st.markdown("""
 <style>
     .metric-card {
@@ -228,12 +228,11 @@ def create_cadastral_map_plotly(results: list, color_by: str = "status") -> go.F
         if not pts:
             continue
 
-        # W EWMAPA / geodezji współrzędne to często: X (północ), Y (wschód)
-        # Na wykresie kartezjańskim: Oś pozioma = Y (wschód), Oś pionowa = X (północ)
+        #x - polnoc y - wschod
         xs = [p[1] for p in pts]
         ys = [p[0] for p in pts]
 
-        # Domknięcie do rysowania
+        # domkniecie
         if (xs[0], ys[0]) != (xs[-1], ys[-1]):
             xs.append(xs[0])
             ys.append(ys[0])
@@ -295,11 +294,11 @@ def main():
     st.title("🗺️ Kataster – System Kontroli Danych Klasyfikacyjnych")
     st.caption("Przedmiot: **Zinformatyzowane Systemy Katastralne (ZSK)** | Wydział Geodezji i Kartografii Politechniki Warszawskiej")
 
-    # Pasek boczny (Sidebar)
+    # Pasek boczny
     st.sidebar.image("https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Herb_Politechniki_Warszawskiej.svg/300px-Herb_Politechniki_Warszawskiej.svg.png", width=80)
     st.sidebar.header("Konfiguracja Weryfikacji")
 
-    # Wybór źródła danych
+    # Wybor źródła danych
     source_option = st.sidebar.radio(
         "Wybierz plik danych do analizy:",
         ["Główny plik zadania (Kontury_eksport_dz.txt)", "Plik kontrolny (kontrolny_plik.txt)", "Wgraj własny plik tekstowy"]
@@ -335,11 +334,11 @@ def main():
         st.warning("Wybierz lub wgraj poprawny plik z danymi konturów EWMAPA.")
         return
 
-    # Przeprowadzenie analizy
+    
     data = parse_and_verify_uploaded_file(file_bytes, selected_filename, min_forest_area=min_forest_area)
     df_results = pd.DataFrame(data["results"])
 
-    # Statystyki w sidebarze
+   
     st.sidebar.markdown("---")
     st.sidebar.subheader("Szybki Przegląd")
     st.sidebar.write(f"📁 **Plik:** `{selected_filename}`")
@@ -348,7 +347,7 @@ def main():
     st.sidebar.write(f"❌ **Z błędami:** `{data['invalid_count']}` ({data['invalid_count']/data['total_contours']*100:.1f}%)")
     st.sidebar.write(f"📐 **Powierzchnia:** `{data['total_area_m2']/10000:.2f} ha`")
 
-    # Zakładki w głównym oknie
+    
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "📊 Podsumowanie i Statystyki",
         "🗺️ Interaktywna Mapa Konturów",
@@ -367,7 +366,7 @@ def main():
         c2.metric("Kontury Poprawne", data["valid_count"], f"{data['valid_count']/data['total_contours']*100:.1f}%")
         c3.metric("Kontury Błędne", data["invalid_count"], f"-{data['invalid_count']/data['total_contours']*100:.1f}%", delta_color="inverse")
         
-        # Wykrycie małych lasów
+        
         forest_errors = [
             r for r in data["results"]
             if any("art. 3 Ustawy o lasach" in e for e in r["errors"])
@@ -552,7 +551,7 @@ def main():
             raw = f.read()
         raw_lines = decode_file_bytes(raw).splitlines()
 
-        # Generowanie poprawionej wersji
+        
         c_map = {r["line_num"]: r for r in data["results"]}
         line_idx = 1
         for l in raw_lines:
