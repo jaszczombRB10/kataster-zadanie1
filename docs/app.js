@@ -1,15 +1,11 @@
-/**
- * Weryfikator konturów klasyfikacyjnych i użytków gruntowych (EWMAPA)
- * Przedmiot: Zinformatyzowane systemy katastralne (ZSK), WGiK PW
- * Logika w 100% spójna z Zadanie_1.py oraz app.py
- */
+
 
 (function (root) {
     "use strict";
 
-    // =========================================================================
+    
     // SŁOWNIKI KATASTRALNE (EGiB 2021 + Gleboznawcza Klasyfikacja Gruntów)
-    // =========================================================================
+    
 
     const OZU_LIST = new Set(["R", "Ł", "Ps", "Ls", "Lz"]);
     const OFU_ROLNICZE = new Set(["R", "Ł", "Ps", "S", "Br", "Lzr", "Wsr", "W"]);
@@ -67,9 +63,9 @@
         "Ż": 0xAF, "ż": 0xBF
     };
 
-    // =========================================================================
+    
     // DEKODOWANIE I PARSOWANIE EWMAPA
-    // =========================================================================
+    
 
     function decodeFileBytes(uint8Array) {
         let hasFC = false;
@@ -184,9 +180,9 @@
         return contours;
     }
 
-    // =========================================================================
+  
     // OBLICZENIA GEOMETRYCZNE (WZÓR GAUSSA)
-    // =========================================================================
+    
 
     function calculatePolygonAreaGauss(points) {
         if (points.length < 3) return 0.0;
@@ -206,9 +202,9 @@
         return Math.abs(areaDouble) / 2.0;
     }
 
-    // =========================================================================
+    
     // WALIDACJA SKŁADNIOWA I SEMANTYCZNA (OFU-OZU-OZK)
-    // =========================================================================
+    
 
     function parseHeaderSyntax(header) {
         const errors = [];
@@ -461,9 +457,9 @@
         };
     }
 
-    // =========================================================================
+    
     // EKSPOZYCJA DLA NODE.JS (TESTY SPÓJNOŚCI)
-    // =========================================================================
+    
 
     if (typeof module !== "undefined" && module.exports) {
         module.exports = {
@@ -477,14 +473,14 @@
         };
     }
 
-    // Jeśli nie jesteśmy w przeglądarce (np. import w Node.js), nie inicjujemy DOM
+    // Jeśli nie jesteśmy w przeglądarce, nie inicjujemy DOM
     if (typeof document === "undefined") {
         return;
     }
 
-    // =========================================================================
+    
     // WARSTWA INTERFEJSU UŻYTKOWNIKA I WIZUALIZACJI (PLOTLY.JS)
-    // =========================================================================
+    
 
     const OFU_COLORS = {
         "R": "#D7B56D",
@@ -677,7 +673,7 @@
             const pts = item.points;
             if (!pts || pts.length === 0) continue;
 
-            // W EWMAPA: pts[i] = [X (Północ), Y (Wschód)] -> na wykresie X = Y (wschód), Y = X (północ)
+            // pts[i] = [X (Północ), Y (Wschód)] -> na wykresie X = Y (wschód), Y = X (północ)
             const xs = pts.map((p) => p[1]);
             const ys = pts.map((p) => p[0]);
 
@@ -870,7 +866,7 @@
             });
         });
 
-        // Source radios
+        // radios
         const dropzone = document.getElementById("dropzone");
         document.querySelectorAll('input[name="source"]').forEach((radio) => {
             radio.addEventListener("change", () => {
@@ -886,7 +882,7 @@
             });
         });
 
-        // File upload + drag & drop
+        // drag and drop i upload pliku
         const fileInput = document.getElementById("file-input");
         const handleFile = async (file) => {
             if (!file) return;
@@ -911,26 +907,26 @@
             }
         });
 
-        // Min forest area threshold
+        // min las
         document.getElementById("min-forest-area").addEventListener("input", (e) => {
             const val = parseFloat(e.target.value);
             state.minForestArea = Number.isFinite(val) ? val : 1000.0;
             runAnalysis();
         });
 
-        // Map controls
+        // kontrola map
         document.querySelectorAll('input[name="map-color"]').forEach((r) => {
             r.addEventListener("change", renderMap);
         });
         document.getElementById("map-filter").addEventListener("change", renderMap);
 
-        // Search & table filters
+        // search i flitry tabel
         document.getElementById("error-search").addEventListener("input", renderErrorsList);
         document.getElementById("chk-valid").addEventListener("change", renderTable);
         document.getElementById("chk-err").addEventListener("change", renderTable);
         document.getElementById("table-search").addEventListener("input", renderTable);
 
-        // Table sorting
+        // sortowanie tabel
         document.querySelectorAll("thead th[data-sort]").forEach((th) => {
             th.addEventListener("click", () => {
                 const key = th.dataset.sort;
